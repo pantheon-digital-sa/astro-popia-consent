@@ -1,0 +1,43 @@
+{
+  "name": "@pantheon-digital-sa/astro-popia-consent",
+  "version": "1.0.0",
+  "description": "Zero-dependency (< 2 KB) opt-in GA4 and cookie consent gate for Astro with strict CSP support and South African POPIA Information Officer routing.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./PopiaConsentBanner.astro": "./src/PopiaConsentBanner.astro"
+  },
+  "files": [
+    "dist",
+    "src/PopiaConsentBanner.astro",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.0"
+  },
+  "keywords": [
+    "astro",
+    "popia",
+    "south-africa",
+    "cookie-consent",
+    "ga4",
+    "csp",
+    "privacy",
+    "pantheon-digital"
+  ],
+  "author": "Pantheon Digital South Africa <contact@pantheondigital.co.za>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

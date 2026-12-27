@@ -1,0 +1,47 @@
+---
+interface Props {
+  ga4MeasurementId?: string;
+  privacyPolicyHref?: string;
+  informationOfficerName?: string;
+  informationOfficerEmail: string;
+}
+
+const {
+  ga4MeasurementId = '',
+  privacyPolicyHref = '/privacy-policy/',
+  informationOfficerName = 'Information Officer',
+  informationOfficerEmail,
+} = Astro.props;
+---
+<aside
+  id="pd-popia-consent"
+  class="pd-popia-banner"
+  role="dialog"
+  aria-live="polite"
+  aria-label="POPIA privacy and cookie preferences"
+  data-ga4-id={ga4MeasurementId}
+  data-io-email={informationOfficerEmail}
+  hidden
+>
+  <div class="pd-popia-banner__inner">
+    <p class="pd-popia-banner__text">
+      We keep essential security cookies active and hold analytics and marketing tags until you choose.
+      Read our <a href={privacyPolicyHref}>Privacy Policy</a> or contact our {informationOfficerName} at
+      <a href={`mailto:${informationOfficerEmail}`}>{informationOfficerEmail}</a> under South African POPIA rules.
+    </p>
+    <div class="pd-popia-banner__actions">
+      <button type="button" data-popia-reject-all>Essential only</button>
+      <button type="button" data-popia-analytics-only>Allow analytics</button>
+      <button type="button" data-popia-accept-all>Accept all</button>
+    </div>
+  </div>
+</aside>
+
+<script>
+  import { mountPopiaConsentBanner } from './index';
+
+  const banner = document.getElementById('pd-popia-consent');
+  if (banner) {
+    mountPopiaConsentBanner(banner);
+  }
+</script>
